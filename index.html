@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué oferta por tu móvil te deja más? · Fibra Barata</title><meta name="description" content="Compara una entrega en mano con una venta a distancia. Calcula qué precio mínimo aceptar si el comprador revisa su oferta.">
+<style>:root{--ink:#21242b;--muted:#525962;--gold:#ffe150;--rule:#d8dce2;--paper:#f6f6f2;--green:#006151}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;background:var(--paper)}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.wrap{max-width:1180px;width:93%;margin:auto}
+.brand,.actions,.tools,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900;letter-spacing:-.9px;padding:19px 0}
+.logo{background:var(--gold);height:34px;width:38px;display:grid;place-items:center;transform:skew(-10deg);border-radius:8px}
+.logo:before{content:'';height:5px;width:17px;background:var(--ink);box-shadow:4px -8px,-4px 8px}
+.brand small{border-left:1px solid #bbb;padding-left:14px;letter-spacing:0;font-size:14px;font-weight:500;color:var(--muted)}
+nav[hidden]{display:none}nav{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:12px}
+button,input{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer;font-size:15px;min-height:44px;font-weight:700;padding:10px 15px;border-radius:7px}
+button:hover,.months label:hover{background:#f2f1e9}
+nav button[aria-pressed=true],button.print{background:var(--ink);color:white}
+button.print:hover{background:#394250}
+main{padding-top:clamp(24px,4vw,48px)}
+p{margin:8px 0 16px}
+.kicker{text-transform:uppercase;letter-spacing:1.75px;font-size:12px;font-weight:bold;display:flex;gap:10px;align-items:center}
+.kicker:before{content:'';width:28px;height:7px;background:var(--gold)}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.04;letter-spacing:-.049em;max-width:900px;margin:12px 0}
+.intro{font-size:18px;color:var(--muted);max-width:740px;margin:14px 0 28px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
+form,.result,.info{background:white;border:1px solid var(--rule);border-radius:16px;min-width:0;overflow:hidden}
+form,.info,.inner,.answer{padding:clamp(16px,2.4vw,30px)}
+fieldset{padding:0 0 20px;margin:0 0 20px;border:0;border-bottom:1px solid var(--rule);min-width:0}
+legend,h2{padding:0;margin:0 0 13px;font-size:20px;letter-spacing:-.5px;font-weight:700;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid>label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;gap:5px;font-weight:600;min-width:0}
+.grid>label:only-child,.months{grid-column:1/-1}
+input:not([type=checkbox]){background:#fff;min-height:46px;width:100%;max-width:100%;min-width:0;font-weight:500;font-size:17px;border-radius:7px;padding:8px 10px;border:1px solid #aeb5bf}
+:focus-visible{outline:3px solid #1166a0;outline-offset:3px}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.months label{border:1px solid var(--rule);display:flex;justify-content:center;align-items:center;cursor:pointer;border-radius:7px;padding:12px 0;gap:5px;font-size:15px}
+.months input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.months label:has(:checked){background:var(--gold);border-color:#b9a334}
+.actions{gap:7px}
+.actions button{border:1px solid var(--rule)}
+.answer{background:var(--gold);font-weight:bold;font-size:17px}
+.answer strong{display:block;letter-spacing:-.05em;line-height:1.12;font-size:clamp(31px,4.2vw,52px);font-variant-numeric:tabular-nums;margin:6px 0 12px;overflow-wrap:anywhere}
+.answer span{display:block;font-weight:400;font-size:15px}
+.inner p{color:var(--muted);font-size:15px;margin-bottom:0}
+.bar{margin-bottom:15px}
+.bar>div{justify-content:space-between;display:flex;gap:8px;font-size:15px;align-items:end}
+.bar b{white-space:nowrap}
+.bar i{display:block;overflow:hidden;height:10px;border-radius:10px;margin-top:6px;background:#ededed}
+.bar em{display:block;height:100%;background:var(--green);border-radius:8px}
+.bar:nth-child(even) em{background:#51596a}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 5px;text-align:right;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+thead{position:sticky;top:0;background:white}
+th{font-size:13px;color:var(--muted)}
+.scroll{max-height:300px;overflow:auto;margin-top:18px}
+.info{margin:24px auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.info p{margin:0}
+a{color:var(--green);font-weight:bold;text-decoration-thickness:1.5px;text-underline-offset:3px}
+footer{padding:0 0 32px;justify-content:space-between;color:var(--muted);font-size:14px}
+.error{padding:20px;background:#fff3e0;color:#753200}
+@media(max-width:780px){.layout,.info{grid-template-columns:1fr;gap:18px}.intro{font-size:16px}.wrap{width:92%}nav button{font-size:14px;padding:8px 10px}table{font-size:14px}.brand{gap:10px}.brand small{font-size:12px;padding-left:10px}.result{scroll-margin:20px}}
+@media(max-width:430px){.months{grid-template-columns:repeat(3,1fr)}.grid{gap:12px}.actions button{font-size:14px;padding:9px}.brand small{display:none}.brand{padding:14px 0}td,th{padding:8px 2px}.grid>label:has([type=date]){grid-column:1/-1}}
+@media print{body{background:white;font-size:10pt}nav,.actions{display:none}header .brand{padding:0}main{padding-top:12px}.scroll{max-height:none;overflow:visible}.info,.layout{display:block}form,.answer,.info,.inner{padding:12px}fieldset{margin-bottom:8px;padding-bottom:8px}.result{margin-top:12px}.bar,tr,fieldset{break-inside:avoid}thead{position:static}h1{font-size:24pt}.answer strong{font-size:22pt}.intro{font-size:11pt}input:not([type=checkbox]){min-height:0;padding:2px;border:none;font-size:11pt}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><span class="logo" aria-hidden="true"></span>Fibra Barata<small>Herramientas de conectividad</small></div><nav id="nav" aria-label="Herramientas"></nav></div></header>
+<main id="vista" class="wrap"><noscript>Activa JavaScript para consultar esta herramienta sin conexión.</noscript></main>
+<script>
+'use strict';
+const apps=[{"slug":"venta-movil-neta","fn":"venta","title":"¿Qué oferta por tu móvil te deja más?","tab":"Vender móvil","desc":"Compara una entrega en mano con una venta a distancia. Calcula qué precio mínimo aceptar si el comprador revisa su oferta.","groups":[["Entrega en mano",[["mano","Precio acordado",175],["viaje","Desplazamiento",3]]],["Venta con envío",[["online","Oferta inicial",200],["rebaja","Rebaja tras la revisión",15],["comision","Comisión (%)",5,"pct",0,99],["envio","Envío a tu cargo",6],["embalaje","Embalaje",2]]]],"example":"Una oferta de 200 € baja a 185 € tras la revisión. Con un 5 % de comisión y 8 € de gastos quedan 167,75 €. En mano, 175 € menos 3 € de viaje dejan 172 €. Para igualarlos, la oferta revisada debe alcanzar 189,47 €.","method":"Se descuenta la rebaja antes de aplicar la comisión porcentual. Esta se redondea al céntimo y después se restan envío y embalaje. Una búsqueda por céntimos encuentra la menor oferta revisada que iguala el neto en mano. Compara importes en dinero. Un vale condicionado a otra compra requiere valorar esa compra aparte.","link":"Guía para vender un móvil usado en España","target":"movil/vender-movil/","topic":"Segunda mano"}];
+const datos={};
+const csvPostal="";
+const euro=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n/100);
+const num=(n,k=2)=>n.toLocaleString('es-ES',{maximumFractionDigits:k});
+const mes=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+function duelo(a,b,x,y){
+  return [a===b?'Mismo coste':(a<b?x:y)+' ahorra',euro(Math.abs(a-b))];
+}
+function venta(v){
+  const fijo=v.envio+v.embalaje, coste=t=>Math.round(t*v.comision/10000);
+  const a=v.mano-v.viaje, bruto=v.online-v.rebaja;
+  if(bruto<0)return {error:'La rebaja no puede superar la oferta inicial.'};
+  const b=bruto-fijo-coste(bruto), primero=v.online-fijo-coste(v.online);
+  let lo=0,hi=Math.max(0,a+fijo)*10000+1;
+  while(lo<hi){const m=Math.floor((lo+hi)/2);if(m-coste(m)-fijo>=a)hi=m;else lo=m+1}
+  return {top:[a===b?'Las dos vías dejan lo mismo':a>b?'En mano te quedan':'Con envío te quedan',euro(Math.max(a,b))],sub:a===b?'Empate tras descontar gastos.':'Diferencia neta de '+euro(Math.abs(a-b))+' tras la revisión.',bars:[['En mano',a,euro(a)],['Con envío',b,euro(b)]],head:['Concepto','En mano','Con envío'],rows:[['Precio final',euro(v.mano),euro(bruto)],['Gastos fijos',euro(v.viaje),euro(fijo)],['Comisión',euro(0),euro(coste(bruto))],['Neto',euro(a),euro(b)]],note:'Antes de la revisión, el envío dejaba '+euro(primero)+'. Para igualar la venta en mano necesitas una oferta final de al menos '+euro(lo)+' con envío. La comisión se redondea al céntimo.'};
+}
+
+const modelos={venta};
+const get=id=>document.getElementById(id);
+const esc=text=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const vista=get('vista'),nav=get('nav');
+function campo([key,label,value,type='money',low=0,high=1000000]){
+  if(type==='months')return '<div class="months">'+mes.map((name,i)=>'<label><input id="m'+i+'" type="checkbox" '+(value.includes(i)?'checked':'')+'>'+name+'</label>').join('')+'</div>';
+  const attr=type==='cp'?'type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}"':type==='date'?'type="date" min="1900-01-01" max="9900-01-01"':'type="number" step="'+(type==='int'?1:0.01)+'" min="'+low+'" max="'+high+'"';
+  return '<label>'+label+(type==='money'?' (€)':'')+'<input '+attr+' id="'+key+'" value="'+value+'" required></label>';
+}
+function render(r){
+  if(r.error)return '<div class="error">'+esc(r.error)+'</div>';
+  let html='<div class="answer">'+esc(r.top[0])+'<strong>'+esc(r.top[1])+'</strong><span>'+esc(r.sub)+'</span></div><div class="inner">';
+  if(r.bars){
+    const max=r.maximo||Math.max(1,...r.bars.map(b=>Math.abs(b[1])));
+    for(const [name,n,value] of r.bars)html+='<div class="bar"><div><span>'+esc(name)+'</span><b>'+esc(value)+'</b></div><i aria-hidden="true"><em style="width:'+Math.abs(n)*100/max+'%;'+(n<0?'background:#a13028':'')+'"></em></i></div>';
+  }
+  if(r.rows)html+='<div class="scroll" tabindex="0" role="region" aria-label="Desglose"><table><thead><tr>'+r.head.map(s=>'<th scope="col">'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+r.rows.map(row=>'<tr>'+row.map(s=>'<td>'+esc(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  return html+'<p>'+esc(r.note)+'</p></div>';
+}
+const estados={};
+function cambiar(i){
+  const a=apps[i];
+  const fields=a.groups.flatMap(g=>g[1]);
+  document.title=a.title+' · Fibra Barata';
+  nav.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+  vista.innerHTML='<div class="kicker">'+a.topic+'</div><h1>'+a.title+'</h1><p class="intro">'+a.desc+'</p><div class="layout"><form id="form" autocomplete="off">'+a.groups.map(([legend,items])=>'<fieldset><legend>'+legend+'</legend><div class="grid">'+items.map(campo).join('')+'</div></fieldset>').join('')+'<div class="actions"><button type="reset">Restablecer ejemplo</button><button type="button" class="print" id="print">Imprimir</button></div></form><section id="answer" class="result" aria-live="polite" aria-label="Resultado"></section></div><aside class="info"><div><h2>Prueba este ejemplo</h2><p>'+a.example+'</p></div><div><h2>Cómo se calcula</h2><p>'+a.method+'</p></div></aside><footer><a href="https://fibrabarata.net/'+a.target+'">'+a.link+' ↗</a><span>Fibra Barata · Cálculo local sin registro</span></footer>';
+  const form=get('form');
+  if(a.fn==='cobertura'){
+    const boton=document.createElement('button');boton.type='button';
+    boton.textContent='Descargar CSV · 1.971 códigos compartidos';
+    boton.onclick=()=>{
+      const enlace=document.createElement('a');
+      const url=URL.createObjectURL(new Blob([csvPostal],{type:'text/csv;charset=utf-8'}));
+      enlace.href=url;enlace.download='amplitudes.csv';enlace.click();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    };
+    form.querySelector('.actions').appendChild(boton);
+  }
+  for(const [id,value] of Object.entries(estados[i]||{})){
+    const input=get(id);if(input.type==='checkbox')input.checked=value;else input.value=value;
+  }
+  function update(){
+    estados[i]=Object.fromEntries(Array.from(form.querySelectorAll('input'),e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
+    const out=get('answer'),v={};
+    for(const [k,l,val,t='money'] of fields){
+      if(t==='months'){mes.forEach((_,j)=>v['m'+j]=get('m'+j).checked);continue}
+      const el=get(k);
+      if(!el.validity.valid){
+        const msg=t==='cp'?'Introduce las cinco cifras del código postal.':t==='date'?'Selecciona una fecha válida.':'Revisa «'+l+'». Introduce un valor entre '+el.min+' y '+el.max+(t==='int'?' sin decimales.':' con un máximo de dos decimales.');
+        out.innerHTML=render({error:msg});return;
+      }
+      v[k]=['cp','date'].includes(t)?el.value:['money','pct'].includes(t)?Math.round(el.valueAsNumber*100):el.valueAsNumber;
+      if(t==='pct'&&a.fn==='subida')v[k]/=100;
+    }
+    out.innerHTML=render(modelos[a.fn](v));
+  }
+  form.addEventListener('input',update);form.onsubmit=e=>{e.preventDefault();update()};
+  form.onreset=()=>requestAnimationFrame(update);get('print').onclick=()=>window.print();update();
+}
+if(apps.length>1)apps.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a.tab;b.onclick=()=>cambiar(i);nav.appendChild(b)});
+else nav.hidden=true;
+cambiar(0);
+
+</script></body></html>
